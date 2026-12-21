@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mobile-view="results">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="./assets/book.svg">
+    <meta name="description" content="Search books, discover your next read, and keep your favorites in one place.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>booksplace — Discover your next read</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="./" aria-label="booksplace home">
+            <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons.svg#book" /></svg>
+            <span>booksplace</span>
+          </a>
+
+          <form class="search-form" id="search-form" role="search">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons.svg#search" /></svg>
+              <label class="sr-only" for="book-search">Search books by title, author, or keyword</label>
+              <input id="book-search" name="q" type="search" placeholder="Title, author or keyword" autocomplete="off" spellcheck="false">
+              <button class="clear-search" id="clear-search" type="button" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons.svg#close" /></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="header-actions">
+            <button class="mobile-favorites-toggle" id="mobile-favorites-toggle" type="button" aria-label="Show favorites" aria-pressed="false" title="Favorites">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons.svg#heart" /></svg>
+              <span id="mobile-favorites-count" hidden>0</span>
+            </button>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Light mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons.svg#moon" /></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-shell">
+        <h1 class="sr-only">booksplace book catalogue</h1>
+        <div class="content-layout">
+          <section class="catalogue" id="catalogue" aria-labelledby="results-heading">
+            <div class="section-heading">
+              <div class="section-title-group">
+                <h2 id="results-heading">Popular</h2>
+                <span class="results-count" id="results-count" aria-live="polite">20</span>
+              </div>
+              <label class="author-filter-wrap" for="author-filter">
+                <span class="sr-only">Filter books by author</span>
+                <input id="author-filter" type="search" placeholder="Filter shown authors" autocomplete="off" spellcheck="false" hidden>
+              </label>
+            </div>
+
+            <div class="status-message" id="status-message" role="status" aria-live="polite" hidden></div>
+            <div class="book-grid" id="book-grid"></div>
+          </section>
+
+          <aside class="favorites-panel" id="favorites-panel" aria-labelledby="favorites-heading">
+            <div class="favorites-heading">
+              <div class="favorites-title-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons.svg#heart" /></svg>
+                <h2 id="favorites-heading">Favorites</h2>
+              </div>
+              <span class="favorites-count" id="favorites-count">0</span>
+            </div>
+            <div class="favorites-list" id="favorites-list">
+              <p class="favorites-empty">No saved books yet.</p>
+            </div>
+            <p class="storage-message" id="storage-message" role="status" hidden>Favorites could not be saved in this browser.</p>
+          </aside>
+        </div>
+
+        <section class="book-detail" id="book-detail" aria-labelledby="detail-title" hidden>
+          <button class="back-button" id="detail-back" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="./assets/icons.svg#arrow-left" /></svg>
+            <span>Back to books</span>
+          </button>
+          <div class="detail-layout">
+            <div class="detail-cover" id="detail-cover"></div>
+            <div class="detail-summary">
+              <h2 id="detail-title"></h2>
+              <p class="detail-authors" id="detail-authors"></p>
+              <p class="detail-year" id="detail-year"></p>
+              <button class="detail-favorite" id="detail-favorite" type="button" aria-pressed="false"></button>
+            </div>
+            <section class="detail-description-section" aria-labelledby="detail-description-heading">
+              <h3 id="detail-description-heading">About this book</h3>
+              <p id="detail-description">Loading book details…</p>
+            </section>
+            <p class="detail-subjects" id="detail-subjects" hidden></p>
+            <a class="detail-open-library" id="detail-open-library" href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
